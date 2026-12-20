@@ -1,11 +1,11 @@
-# Scholario — Software Requirements Document
+# Scholarrio — Software Requirements Document
 
 | | |
 |---|---|
 | **Document version** | 1.1 |
 | **Date** | 2026-10-08 |
 | **Status** | Draft for review |
-| **Project** | Scholario — AI-Powered Scholarship Discovery & Application Workspace |
+| **Project** | Scholarrio — AI-Powered Scholarship Discovery & Application Workspace |
 | **Primary users** | Students from Pakistan applying for scholarships abroad |
 | **Technology** | FastAPI (Python) + Next.js 16 (TypeScript) + SQLite/PostgreSQL |
 
@@ -17,11 +17,11 @@
 
 ### 1.1 Purpose
 
-This document specifies the complete requirements of the Scholario web application. It is the reference for development, testing, and acceptance of the system. Every requirement carries a unique identifier (FR-xxx for functional, NFR-xxx for non-functional) and a priority (Must / Should / Could).
+This document specifies the complete requirements of the Scholarrio web application. It is the reference for development, testing, and acceptance of the system. Every requirement carries a unique identifier (FR-xxx for functional, NFR-xxx for non-functional) and a priority (Must / Should / Could).
 
 ### 1.2 Product overview
 
-Scholario helps students discover scholarships they are actually eligible for, organize their applications, and prepare application documents with AI assistance. The system imports a scholarship catalog of **9,338 programs (53 data columns)**, matches students against it using a **deterministic eligibility engine**, and provides a full application workspace: saved lists, application tracker, checklists, document templates with export, and an AI advisor.
+Scholarrio helps students discover scholarships they are actually eligible for, organize their applications, and prepare application documents with AI assistance. The system imports a scholarship catalog of **9,338 programs (53 data columns)**, matches students against it using a **deterministic eligibility engine**, and provides a full application workspace: saved lists, application tracker, checklists, document templates with export, and an AI advisor.
 
 ### 1.3 Goals
 

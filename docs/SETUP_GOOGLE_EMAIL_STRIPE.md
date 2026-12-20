@@ -38,7 +38,7 @@ the account; there is no separate signup flow.
    - Application type: **Web application**.
    - Authorized JavaScript origins:
      - `http://localhost:3000`
-     - your production domain, e.g. `https://scholario.ai`
+     - your production domain, e.g. `https://scholarrio.com`
    - Redirect URIs are not required for the Google Identity Services button.
 4. Copy the Client ID (ends with `.apps.googleusercontent.com`).
 5. Add it to `backend/.env`:
@@ -105,7 +105,7 @@ SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
 SMTP_USER=your@gmail.com
 SMTP_PASSWORD=your-16-char-google-app-password
-SMTP_FROM="Scholario <your@gmail.com>"
+SMTP_FROM="Scholarrio <your@gmail.com>"
 SMTP_SSL=false
 ```
 
@@ -114,7 +114,7 @@ Notes:
 - `FRONTEND_BASE_URL` is used to build the reset link. Set it to the real site
   URL in production.
 - `SMTP_FROM` must be a sender address/domain you are allowed to send from.
-  The current default `no-reply@scholario.ai` is a placeholder.
+  The current default `no-reply@scholarrio.com` is a placeholder.
 - For Gmail: enable 2-Step Verification, then create an **App Password**.
   Normal Gmail passwords will not work.
 - Gmail has sending limits; for production prefer a transactional provider.
@@ -123,7 +123,7 @@ Provider examples (all use the same `email.py`):
 
 - **Resend SMTP**: `SMTP_HOST=smtp.resend.com`, `SMTP_PORT=587`,
   `SMTP_USER=resend`, `SMTP_PASSWORD=<Resend API key>`,
-  `SMTP_FROM="Scholario <no-reply@your-verified-domain>"`.
+  `SMTP_FROM="Scholarrio <no-reply@your-verified-domain>"`.
 - **Brevo**: `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=587`,
   `SMTP_USER=<Brevo login>`, `SMTP_PASSWORD=<Brevo SMTP key>`.
 - **SendGrid**: `SMTP_HOST=smtp.sendgrid.net`, `SMTP_PORT=587`,

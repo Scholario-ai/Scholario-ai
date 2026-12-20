@@ -1,4 +1,4 @@
-# Scholario — Frontend Plan Worklog
+# Scholarrio — Frontend Plan Worklog
 
 > Companion to `plan_fornt.md`. **This is the single source of truth for "what
 > is done" and "what is left".** Update it after every work block. If a session
@@ -184,7 +184,7 @@
   `google-auth`. Keeps backend dependencies unchanged.
 - No fabricated testimonials or social proof; landing uses live counters,
   verifiable design commitments, and a transparent disclaimer.
-- `support@scholario.ai` is a placeholder in footer/legal pages — confirm the
+- `support@scholarrio.com` is a placeholder in footer/legal pages — confirm the
   real support address before production.
 - Frontend runs as a production image in Docker (`next start`). Code changes
   require `docker compose up -d --build frontend`; dev mode is unusable on this

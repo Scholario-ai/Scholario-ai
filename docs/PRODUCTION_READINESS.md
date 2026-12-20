@@ -11,7 +11,7 @@ status.
 
 **Quick actionable version:** [`DEPLOY_CHECKLIST.md`](../DEPLOY_CHECKLIST.md)
 
-This document is the pre-production checklist for Scholario. Do not deploy to
+This document is the pre-production checklist for Scholarrio. Do not deploy to
 production until every P0 item is closed and the acceptance criteria at the end
 of this file are met. No deployment can guarantee zero errors, but these
 controls remove the most common causes of post-deployment incidents.

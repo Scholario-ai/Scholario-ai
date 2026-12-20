@@ -1,6 +1,6 @@
 # Payments
 
-Scholario uses **Stripe Checkout** for international card payments. Billing is
+Scholarrio uses **Stripe Checkout** for international card payments. Billing is
 provider-neutral at the database level: the server creates the checkout session,
 verifies the webhook signature, and is the only place that upgrades a user's
 plan. The browser is never trusted to report a successful payment.
@@ -169,7 +169,7 @@ upgrade a real account. Use a real test checkout for the end-to-end check.
    Subscribe to `checkout.session.completed` and `invoice.paid`.
 4. Copy the endpoint's signing secret into `STRIPE_WEBHOOK_SECRET`.
 5. Set `FRONTEND_BASE_URL` to the public frontend origin, for example
-   `https://scholario.ai`. Success and cancel URLs depend on it.
+   `https://scholarrio.com`. Success and cancel URLs depend on it.
 6. Apply the database migration before the first checkout:
 
    ```bash

@@ -1,8 +1,8 @@
-# Scholario — Frontend Trust, Accounts & Payments Plan
+# Scholarrio — Frontend Trust, Accounts & Payments Plan
 
 > **File:** `plan_fornt.md` · **Owner:** engineering · **Created:** 2026-11-08
 >
-> **Roman Urdu summary (short):** Ye plan batata hai ke hum Scholario ko kaise
+> **Roman Urdu summary (short):** Ye plan batata hai ke hum Scholarrio ko kaise
 > zyada trustworthy banayenge: (1) landing page ko senior-level, trust-building
 > page bana kar, (2) registration / sign in / sign up / forgot password / Google
 > sign-in ko properly secure bana kar, aur (3) Stripe payments integrate karne
@@ -14,7 +14,7 @@
 
 ## 0. Platform understanding (current state)
 
-Scholario is a scholarship discovery and application workspace for students,
+Scholarrio is a scholarship discovery and application workspace for students,
 mainly from Pakistan. The product is a **FastAPI (SQLAlchemy) backend + Next.js
 App Router frontend**.
 
@@ -45,7 +45,7 @@ Gaps this plan closes:
 
 ### Goals
 
-1. **Trust:** a visitor should understand *what Scholario does, who it is for,
+1. **Trust:** a visitor should understand *what Scholarrio does, who it is for,
    where data comes from, what is free, and how their data is protected* within
    the first screen, and have every "is this real?" question answered before the
    final CTA.
@@ -72,7 +72,7 @@ Gaps this plan closes:
 ### 2.1 How long should it be?
 
 A good trust-focused SaaS/education landing page is **not** measured in pixels —
-it is measured in questions answered. For Scholario:
+it is measured in questions answered. For Scholarrio:
 
 - **8–10 content sections + header + footer.**
 - Roughly **1,200–1,800 words of visible copy**, about **6–9 mobile screen
@@ -315,7 +315,7 @@ SMTP_HOST=
 SMTP_PORT=587
 SMTP_USER=
 SMTP_PASSWORD=
-SMTP_FROM="Scholario <no-reply@scholario.ai>"
+SMTP_FROM="Scholarrio <no-reply@scholarrio.com>"
 REQUIRE_EMAIL_VERIFICATION=false
 ```
 

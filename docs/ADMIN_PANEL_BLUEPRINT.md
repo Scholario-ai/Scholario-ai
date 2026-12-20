@@ -1,4 +1,4 @@
-# Scholario — Admin Panel Rebuild Blueprint
+# Scholarrio — Admin Panel Rebuild Blueprint
 
 > **Purpose:** Single source of truth for the admin panel rebuild. If the machine dies mid-work, open this file, read §9 Resume Instructions, and continue from the first unchecked item.
 >
@@ -219,7 +219,7 @@ All under `require_admin` + audit capture (M0.3). Prefix `/api/admin`.
 - [x] `npm run lint` clean
 - [x] `npm run build` passes
 - [x] Update `docs/API.md` (all new endpoints), `docs/PROGRESS.md`, `docs/REQUIREMENTS.md` §3.8
-- [ ] Manual smoke: admin login → each of 9 pages renders with data (use `admin@scholario.com` / `admin-password-123` on localhost)
+- [ ] Manual smoke: admin login → each of 9 pages renders with data (use `admin@scholarrio.com` / `admin-password-123` on localhost)
 - [x] Update README "Admin" section if present
 - [x] Final blueprint §8 log entry + all checkboxes reconciled
 
@@ -326,8 +326,8 @@ Split the single admin role into `super_admin` + `consultant`, add a separate co
 7. §6 Security Checklist must be fully green before any "complete" claim.
 
 **Demo credentials (local):**
-- Student: `student@scholario.com` / `demo-password-123` → `/login`
-- Admin: `admin@scholario.com` / `admin-password-123` → `/admin/login`
+- Student: `student@scholarrio.com` / `demo-password-123` → `/login`
+- Admin: `admin@scholarrio.com` / `admin-password-123` → `/admin/login`
 
 **Key file map:**
 ```

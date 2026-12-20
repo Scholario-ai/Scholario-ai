@@ -1,4 +1,4 @@
-# SCHOLARIO — MASTER BUILD PROMPT (for a coding agent)
+# SCHOLARRIO — MASTER BUILD PROMPT (for a coding agent)
 
 > Paste this whole file to your coding agent (Claude Code, Cursor, Codex, etc.).
 > Put the 16 uploaded files (HTML pages, CSV, prompt.txt) in a folder called `/input` first.
@@ -8,7 +8,7 @@
 
 ## 0. RULES FOR THE AGENT (read first, obey always)
 
-1. You are building a complete product called **Scholario**. Not a demo. A real, runnable project.
+1. You are building a complete product called **Scholarrio**. Not a demo. A real, runnable project.
 2. Work in small steps. After each step: run it, test it, fix it, then write a line in `docs/PROGRESS.md` (Section 21).
 3. If something is unclear, **decide like a senior software engineer**, write the decision in `docs/DECISIONS.md`, and keep going. Do not stop to ask questions.
 4. Never leave `TODO` that blocks running. Anything intelligent (AI) must work with a **mock/stub** now and be easy to swap for a real API later (Section 16).
@@ -23,7 +23,7 @@
 
 ## 1. WHAT WE ARE BUILDING (plain words)
 
-**Scholario** helps students (mainly from Pakistan) find scholarships abroad they can really get.
+**Scholarrio** helps students (mainly from Pakistan) find scholarships abroad they can really get.
 
 Flow in one sentence: *Sign up → answer a short onboarding wizard → see a list of scholarships that fit you (with your chances) → click one → see every detail → save it / track it / write documents for it with templates / ask the AI advisor.*
 
@@ -119,7 +119,7 @@ Write these three solutions in `docs/DECISIONS.md`.
 ## 4. REPOSITORY STRUCTURE (create exactly this)
 
 ```
-scholario/
+scholarrio/
 ├── README.md                     # Section 21
 ├── .gitignore
 ├── docker-compose.yml

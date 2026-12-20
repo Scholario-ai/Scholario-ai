@@ -27,24 +27,24 @@ Real domain names and secrets are intentionally not committed. Replace `<...>` p
 | `APP_ENV` | `production` | Enables `Secure` cookies, HSTS, strict `/docs`, and production config validation. |
 | `SECRET_KEY` | `<48+ random chars>` | Signs tokens; generate with `openssl rand -hex 32`. |
 | `DATABASE_URL` | from Postgres service | Railway provides `postgresql://...`; app auto-selects psycopg v3. |
-| `FRONTEND_ORIGINS` | `https://scholario.ai` | CORS allowlist; comma-separated if using preview domains. |
-| `FRONTEND_BASE_URL` | `https://scholario.ai` | Reset-password and checkout return URLs. |
-| `PUBLIC_BASE_URL` | `https://scholario.ai` | Referral share links. |
+| `FRONTEND_ORIGINS` | `https://scholarrio.com` | CORS allowlist; comma-separated if using preview domains. |
+| `FRONTEND_BASE_URL` | `https://scholarrio.com` | Reset-password and checkout return URLs. |
+| `PUBLIC_BASE_URL` | `https://scholarrio.com` | Referral share links. |
 | `TRUST_PROXY_HEADERS` | `true` | Needed behind Railway/Vercel proxies for per-client rate limiting. |
 
 ### Optional backend variables
 
 | Variable | Example | Purpose |
 | --- | --- | --- |
-| `CONTACT_INBOX` | `support@scholario.ai` | Destination for `/api/public/contact`. |
+| `CONTACT_INBOX` | `support@scholarrio.com` | Destination for `/api/public/contact`. |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` | `<provider values>` | Enables real email; without these, email logging is dev-only. |
-| `SMTP_FROM` / `SMTP_SSL` | `Scholario <no-reply@...>` / `true` | Sender and SSL mode. |
+| `SMTP_FROM` / `SMTP_SSL` | `Scholarrio <no-reply@...>` / `true` | Sender and SSL mode. |
 | `STRIPE_SECRET_KEY` / `STRIPE_WEBHOOK_SECRET` | `<stripe keys>` | Enables checkout; webhook URL is `https://<domain>/api/billing/webhook/stripe`. |
 | `GOOGLE_CLIENT_ID` | `<google oauth client>` | Backend Google token verification; frontend uses `NEXT_PUBLIC_GOOGLE_CLIENT_ID`. |
 | `AI_PROVIDER` / `GEMINI_API_KEY` / `AI_MODEL` | `gemini` / `<key>` / `<model>` | AI chat; default is mock. |
 | `AI_MODEL_FALLBACKS` / `AI_TIMEOUT_SECONDS` / `AI_THINKING_BUDGET` / `AI_FALLBACK_TO_MOCK` | see `backend/.env.example` | Provider tuning. |
 | `SEVEN_PLUS_SEES_ALL` | `false` | Scholarship access rule. |
-| `TOTP_ISSUER` | `Scholario` | MFA label. |
+| `TOTP_ISSUER` | `Scholarrio` | MFA label. |
 
 `backend/requirements.prod.txt` is pinned from the validated local image; the prod Dockerfile installs that file instead of the looser dev ranges.
 

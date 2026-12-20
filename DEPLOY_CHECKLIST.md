@@ -1,4 +1,4 @@
-# Scholario — Pre-Deploy Checklist
+# Scholarrio — Pre-Deploy Checklist
 
 **Last updated:** 2026-11-20
 
@@ -180,7 +180,7 @@ approval before launch.
 
 - [ ] Point the real domain and DNS at the reverse proxy.
 - [ ] Confirm TLS certificate issuance and renewal.
-- [ ] Replace `support@scholario.ai` with the real support address.
+- [ ] Replace `support@scholarrio.com` with the real support address.
 - [ ] Get legal review for privacy, terms, and refund pages.
 - [ ] Define data retention, account deletion, and backup RPO/RTO.
 - [ ] Create production super-admin accounts with strong passwords and MFA.

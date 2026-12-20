@@ -18,7 +18,7 @@
 ### M1 — Measure bottleneck (no code change) — done
 - [x] Captured `docker stats` during runs (backend CPU 100-480%, no cgroup throttling).
 - [x] Confirmed bottleneck is not DB pool: `/health` (no DB) is equally slow under concurrency.
-- [x] Confirmed environment limitation: a trivial FastAPI app (no Scholario middleware) shows p50 ~0.95s / p95 ~1.9s at 40 keep-alive connections. Host is 4 vCPU / 12 GB with VS Code + Docker Desktop sharing CPU.
+- [x] Confirmed environment limitation: a trivial FastAPI app (no Scholarrio middleware) shows p50 ~0.95s / p95 ~1.9s at 40 keep-alive connections. Host is 4 vCPU / 12 GB with VS Code + Docker Desktop sharing CPU.
 
 ### M2 — Backend runtime capacity (quick wins) — done
 - [x] Run uvicorn with multiple workers: `docker-compose.yml` backend command now uses `--workers ${WEB_CONCURRENCY:-2}`.

@@ -86,7 +86,7 @@
   - Vercel guard checked both ways: missing `BACKEND_URL` throws; `BACKEND_URL=https://api.example.com/` produces `https://api.example.com/api/:path*`.
   - Production config checked both ways: Railway-style env loads and normalizes `postgresql://` → `postgresql+psycopg://`; short secret/local origins fail fast with `Invalid production configuration`.
   - `railway.toml` parsed with `tomllib`; `vercel.json` parsed with Node JSON.
-  - Local smoke via `http://localhost:3000`: `health=200`, `ready={"status":"ready","service":"scholario-api"}`, `login=200`, `role=super_admin`, `notifications=200`.
+  - Local smoke via `http://localhost:3000`: `health=200`, `ready={"status":"ready","service":"scholarrio-api"}`, `login=200`, `role=super_admin`, `notifications=200`.
   - Local containers are healthy, but the frontend image was **not rebuilt** because `docker compose up -d --build` failed with Docker Hub auth timeout (`failed to fetch anonymous token ... dial tcp 104.18.43.178:443: i/o timeout`). Workaround: host-built `.next` was copied into the frontend container and the container restarted. A real image rebuild is still pending.
   - `DEPLOY_CHECKLIST.md` status remains **NOT READY for public production**: real domain/TLS, platform secrets, Stripe/Google/SMTP/AI smoke tests, Redis-backed rate limiting, Sentry/observability, backup/restore drill, Postgres CI job, Playwright/Lighthouse, audits, legal/support/on-call, staff MFA enforcement, and explicit launch approval are still open.
   - Pre-existing unrelated working-tree changes (`.gitignore`, `README.md`, deleted PDFs, `frontend/Dockerfile`, `docs/materials/`, etc.) were left untouched; no commit was made.

@@ -2,7 +2,7 @@
 
 ## 1. Introduction
 
-Scholario helps students discover scholarships they may qualify for and organize applications. This specification follows the master build prompt and is updated as milestones are implemented.
+Scholarrio helps students discover scholarships they may qualify for and organize applications. This specification follows the master build prompt and is updated as milestones are implemented.
 
 ## 2. Overall description
 
