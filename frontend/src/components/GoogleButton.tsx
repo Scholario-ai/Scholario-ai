@@ -25,12 +25,14 @@ const CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 export default function GoogleButton({ mode = "signin" }: { mode?: "signin" | "signup" | "link" }) {
   const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
+  const renderedWidth = useRef(0);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => {
     if (!CLIENT_ID || !container.current) return;
     let cancelled = false;
+    renderedWidth.current = 0;
 
     async function handle(response: { credential?: string }) {
       if (!response.credential) return;
@@ -72,21 +74,38 @@ export default function GoogleButton({ mode = "signin" }: { mode?: "signin" | "s
 
     function render() {
       if (cancelled || !window.google || !container.current) return;
+      const available = Math.floor(container.current.clientWidth || 320);
+      const width = Math.max(200, Math.min(336, available));
+      if (available < 200) {
+        container.current.style.setProperty("--google-button-scale", String(available / 200));
+      } else {
+        container.current.style.removeProperty("--google-button-scale");
+      }
+      if (width === renderedWidth.current && container.current.childElementCount > 0) return;
       window.google.accounts.id.initialize({ client_id: CLIENT_ID, callback: handle });
+      container.current.replaceChildren();
       window.google.accounts.id.renderButton(container.current, {
         theme: "outline",
         size: "large",
-        width: 336,
+        width,
         shape: "rectangular",
         logo_alignment: "left",
         text: mode === "signup" ? "signup_with" : "continue_with",
       });
+      renderedWidth.current = width;
     }
+
+    const observer =
+      typeof ResizeObserver === "undefined" || !container.current
+        ? null
+        : new ResizeObserver(() => render());
+    if (observer && container.current) observer.observe(container.current);
 
     if (window.google) {
       render();
       return () => {
         cancelled = true;
+        observer?.disconnect();
       };
     }
 
@@ -100,6 +119,7 @@ export default function GoogleButton({ mode = "signin" }: { mode?: "signin" | "s
 
     return () => {
       cancelled = true;
+      observer?.disconnect();
     };
   }, [router, mode]);
 

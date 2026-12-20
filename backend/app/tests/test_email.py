@@ -51,6 +51,8 @@ def test_send_verification_otp_uses_resend(monkeypatch) -> None:
     monkeypatch.setenv("EMAIL_PROVIDER", "resend")
     monkeypatch.setenv("RESEND_API_KEY", "re_test_key")
     monkeypatch.setenv("SMTP_FROM", "Scholarrio <no-reply@example.com>")
+    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholarrio.com")
+    monkeypatch.delenv("EMAIL_LOGO_URL", raising=False)
 
     with patch.object(email.httpx, "post") as post:
         post.return_value.status_code = 200
@@ -59,8 +61,30 @@ def test_send_verification_otp_uses_resend(monkeypatch) -> None:
     post.assert_called_once()
     assert post.call_args.args[0] == email.RESEND_ENDPOINT
     assert post.call_args.kwargs["headers"]["Authorization"] == "Bearer re_test_key"
-    assert post.call_args.kwargs["json"]["to"] == ["student@example.com"]
-    assert "123456" in post.call_args.kwargs["json"]["text"]
+    payload = post.call_args.kwargs["json"]
+    assert payload["to"] == ["student@example.com"]
+    assert "123456" in payload["text"]
+    assert "123456" in payload["html"]
+    assert "https://scholarrio.com/images/logo/logo.png" in payload["html"]
+
+
+def test_send_verification_otp_smtp_includes_html_logo(monkeypatch) -> None:
+    monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
+    monkeypatch.setenv("SMTP_HOST", "smtp.example.com")
+    monkeypatch.setenv("SMTP_SSL", "false")
+    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholarrio.com")
+    monkeypatch.delenv("EMAIL_LOGO_URL", raising=False)
+
+    with patch.object(email.smtplib, "SMTP") as smtp_class:
+        assert email.send_verification_otp("student@example.com", "654321") is True
+
+    message = smtp_class.return_value.__enter__.return_value.send_message.call_args.args[0]
+    assert message.is_multipart()
+    plain_part, html_part = message.get_payload()
+    assert plain_part.get_content_type() == "text/plain"
+    assert "654321" in plain_part.get_content()
+    assert html_part.get_content_type() == "text/html"
+    assert "https://scholarrio.com/images/logo/logo.png" in html_part.get_content()
 
 
 def test_resend_failure_does_not_break_caller(monkeypatch) -> None:
