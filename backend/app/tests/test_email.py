@@ -4,6 +4,8 @@ from app.services import email
 
 
 def test_send_password_reset_without_smtp(monkeypatch) -> None:
+    monkeypatch.delenv("EMAIL_PROVIDER", raising=False)
+    monkeypatch.delenv("RESEND_API_KEY", raising=False)
     monkeypatch.delenv("SMTP_HOST", raising=False)
     assert email.send_password_reset("student@example.com", "https://example.com/reset?token=abc") is False
 
@@ -85,6 +87,58 @@ def test_send_verification_otp_smtp_includes_html_logo(monkeypatch) -> None:
     assert "654321" in plain_part.get_content()
     assert html_part.get_content_type() == "text/html"
     assert "https://scholarrio.com/images/logo/logo.png" in html_part.get_content()
+
+
+def test_send_password_reset_uses_resend_html(monkeypatch) -> None:
+    monkeypatch.setenv("EMAIL_PROVIDER", "resend")
+    monkeypatch.setenv("RESEND_API_KEY", "re_test_key")
+    monkeypatch.setenv("SMTP_FROM", "Scholarrio <no-reply@example.com>")
+    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholarrio.com")
+    monkeypatch.setenv("CONTACT_INBOX", "support@scholarrio.com")
+    monkeypatch.delenv("EMAIL_LOGO_URL", raising=False)
+    reset_link = "https://scholarrio.com/reset-password?token=abc123"
+
+    with patch.object(email.httpx, "post") as post:
+        post.return_value.status_code = 200
+        assert email.send_password_reset("student@example.com", reset_link) is True
+
+    post.assert_called_once()
+    payload = post.call_args.kwargs["json"]
+    assert payload["subject"] == "Reset your Scholarrio password"
+    assert reset_link in payload["text"]
+    assert "30 minutes" in payload["text"]
+    assert f'href="{reset_link}"' in payload["html"]
+    assert "student@example.com" in payload["html"]
+    assert "Reset my password" in payload["html"]
+    assert "never ask you to share your password" in payload["html"]
+    assert "mailto:support@scholarrio.com" in payload["html"]
+    assert "https://scholarrio.com/images/logo/logo.png" in payload["html"]
+
+
+def test_send_password_reset_smtp_includes_html(monkeypatch) -> None:
+    monkeypatch.setenv("EMAIL_PROVIDER", "smtp")
+    monkeypatch.setenv("SMTP_HOST", "smtp.example.com")
+    monkeypatch.setenv("SMTP_SSL", "false")
+    monkeypatch.delenv("SMTP_USER", raising=False)
+    monkeypatch.delenv("SMTP_PASSWORD", raising=False)
+    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholarrio.com")
+    monkeypatch.delenv("EMAIL_LOGO_URL", raising=False)
+    reset_link = "https://scholarrio.com/reset-password?token=abc123"
+
+    with patch.object(email.smtplib, "SMTP") as smtp_class:
+        assert email.send_password_reset("student@example.com", reset_link) is True
+
+    message = smtp_class.return_value.__enter__.return_value.send_message.call_args.args[0]
+    assert message.is_multipart()
+    plain_part, html_part = message.get_payload()
+    assert plain_part.get_content_type() == "text/plain"
+    assert reset_link in plain_part.get_content()
+    assert html_part.get_content_type() == "text/html"
+    html = html_part.get_content()
+    assert f'href="{reset_link}"' in html
+    assert "Reset my password" in html
+    assert "This link expires in 30 minutes" in html
+    assert "https://scholarrio.com/images/logo/logo.png" in html
 
 
 def test_resend_failure_does_not_break_caller(monkeypatch) -> None:

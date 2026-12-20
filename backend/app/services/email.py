@@ -33,6 +33,10 @@ def _email_logo_url() -> str:
     return f"{_public_base_url()}/{configured}"
 
 
+def _support_email() -> str:
+    return os.getenv("CONTACT_INBOX", "support@scholarrio.com")
+
+
 def _resend_configured() -> bool:
     return bool(os.getenv("RESEND_API_KEY", "").strip())
 
@@ -131,13 +135,91 @@ def _send(
         return False
 
 
+def _password_reset_email_html(to: str, link: str) -> str:
+    logo_url = escape(_email_logo_url(), quote=True)
+    reset_url = escape(link, quote=True)
+    recipient = escape(to, quote=True)
+    support_email = escape(_support_email(), quote=True)
+    return f"""<!doctype html>
+<html lang="en">
+  <body style="margin:0; padding:0; background:#f3f1e8; color:#173330;">
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0;">We received a request to reset your Scholarrio password. This link expires in 30 minutes.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="width:100%; background:#f3f1e8;">
+      <tr>
+        <td align="center" style="padding:32px 12px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; max-width:600px; border-collapse:separate; border:1px solid #e1e8e1; border-radius:18px; background:#fffdf8; overflow:hidden;">
+            <tr>
+              <td style="padding:28px 34px 24px; background:#103a36; background:linear-gradient(135deg, #103a36 0%, #0b2a27 100%);">
+                <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; border-collapse:collapse;">
+                  <tr>
+                    <td style="width:64px; vertical-align:middle; padding-right:14px;">
+                      <img src="{logo_url}" alt="Scholarrio" width="58" height="39" style="display:block; width:58px; max-width:58px; height:auto; border:0; outline:none; text-decoration:none;" />
+                    </td>
+                    <td style="vertical-align:middle;">
+                      <div style="color:#f6f2e6; font-family:Georgia, 'Times New Roman', serif; font-size:23px; line-height:1.1;">Scholarrio</div>
+                      <div style="margin-top:4px; color:rgba(238, 242, 232, .68); font-family:Arial, sans-serif; font-size:11px;">Find scholarships you can actually get</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:34px 34px 10px; font-family:Arial, sans-serif;">
+                <div style="margin-bottom:12px; color:#8a6a2f; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase;">Password reset</div>
+                <h1 style="margin:0 0 12px; color:#152a27; font-family:Georgia, 'Times New Roman', serif; font-size:28px; font-weight:400; line-height:1.2;">Let&rsquo;s get you back in</h1>
+                <p style="margin:0; color:#52625e; font-size:14px; line-height:1.65;">We received a request to reset the password for <strong style="color:#152a27;">{recipient}</strong>. Use the button below to choose a new one.</p>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding:18px 34px 8px; font-family:Arial, sans-serif;">
+                <a href="{reset_url}" style="display:inline-block; padding:14px 28px; border-radius:10px; background:#103a36; color:#ffffff; font-family:Arial, sans-serif; font-size:14px; font-weight:700; text-decoration:none;">Reset my password</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:10px 34px 0; font-family:Arial, sans-serif;">
+                <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%; border-collapse:separate; border:1px solid #d8e5d9; border-radius:12px; background:#f4f8f3;">
+                  <tr>
+                    <td style="padding:14px 16px; color:#52625e; font-size:12px; line-height:1.65;">
+                      <strong style="color:#152a27;">This link expires in 30 minutes</strong> and can be used once. If it expires, request a new reset email.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 34px 8px; font-family:Arial, sans-serif;">
+                <p style="margin:0; color:#52625e; font-size:12.5px; line-height:1.7;">For your security, Scholarrio will never ask you to share your password by email. If you did not request this reset, you can safely ignore this message. Your password will not change.</p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 34px 30px; border-top:1px solid #eceee7; background:#fbfaf5; font-family:Arial, sans-serif;">
+                <p style="margin:0; color:#7d8a84; font-size:11.5px; line-height:1.6;">Need help? Write to <a href="mailto:{support_email}" style="color:#1b5e5a; text-decoration:none;">{support_email}</a>.</p>
+                <p style="margin:6px 0 0; color:#9aa59f; font-size:10.5px; line-height:1.5;">This message was sent to {recipient} because a password reset was requested for your Scholarrio account.</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>"""
+
+
 def send_password_reset(to: str, link: str) -> bool:
+    support = _support_email()
     body = (
         "We received a request to reset your Scholarrio password.\n\n"
-        f"Reset it here (valid for 30 minutes): {link}\n\n"
-        "If you did not request this, you can ignore this email. Your password will not change.\n"
+        f"Reset it here (valid for 30 minutes, one use): {link}\n\n"
+        "For your security, Scholarrio will never ask you to share your password by email.\n"
+        "If you did not request this, you can ignore this email. Your password will not change.\n\n"
+        f"Need help? Contact {support}.\n"
     )
-    return _send(to, "Reset your Scholarrio password", body)
+    return _send(
+        to,
+        "Reset your Scholarrio password",
+        body,
+        html=_password_reset_email_html(to, link),
+    )
 
 
 def send_verification(to: str, link: str) -> bool:
@@ -154,7 +236,7 @@ def _otp_email_html(to: str, otp: str) -> str:
     verify_link = f"{_public_base_url()}/verify-email?email={quote(to, safe='')}"
     verify_url = escape(verify_link, quote=True)
     safe_otp = escape(otp, quote=True)
-    support_email = escape(os.getenv("CONTACT_INBOX", "support@scholarrio.com"), quote=True)
+    support_email = escape(_support_email(), quote=True)
     return f"""<!doctype html>
 <html lang="en">
   <body style="margin:0; padding:0; background:#f3f1e8; color:#173330;">
@@ -229,7 +311,7 @@ def send_verification_otp(to: str, otp: str) -> bool:
 
 
 def send_contact_message(name: str, email: str, topic: str, message: str) -> bool:
-    inbox = os.getenv("CONTACT_INBOX", "support@scholarrio.com")
+    inbox = _support_email()
     body = (
         "New message from the Scholarrio contact form.\n\n"
         f"Name: {name}\n"
