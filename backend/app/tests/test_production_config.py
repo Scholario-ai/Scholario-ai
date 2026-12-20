@@ -7,8 +7,8 @@ def _valid_env(monkeypatch) -> None:
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.setenv("SECRET_KEY", "a" * 48)
     monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@db:5432/scholario")
-    monkeypatch.setenv("FRONTEND_ORIGINS", "https://scholario.ai")
-    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholario.ai")
+    monkeypatch.setenv("FRONTEND_ORIGINS", "https://scholarrio.com")
+    monkeypatch.setenv("FRONTEND_BASE_URL", "https://scholarrio.com")
 
 
 def test_validation_skips_non_production(monkeypatch) -> None:
@@ -28,7 +28,7 @@ def test_validation_accepts_complete_production_env(monkeypatch) -> None:
         ("SECRET_KEY", "short", "SECRET_KEY"),
         ("DATABASE_URL", "sqlite:///local.db", "DATABASE_URL"),
         ("FRONTEND_ORIGINS", "http://localhost:3000", "FRONTEND_ORIGINS"),
-        ("FRONTEND_BASE_URL", "http://scholario.ai", "FRONTEND_BASE_URL"),
+        ("FRONTEND_BASE_URL", "http://scholarrio.com", "FRONTEND_BASE_URL"),
     ],
 )
 def test_validation_rejects_bad_production_env(monkeypatch, variable: str, value: str, message: str) -> None:

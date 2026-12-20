@@ -45,7 +45,7 @@ const steps: Step[] = [
     icon: UserPlus,
     num: "01",
     title: "Create your profile",
-    body: "Tell Scholario what you're looking for: your degree level (Undergraduate, Master's or PhD), the countries you want to study in, and your subject fields. Anything you skip stays wide open — nothing is a wrong answer.",
+    body: "Tell Scholarrio what you're looking for: your degree level (Undergraduate, Master's or PhD), the countries you want to study in, and your subject fields. Anything you skip stays wide open â€” nothing is a wrong answer.",
     pills: ["Degree level", "Target countries", "Subject fields"],
   },
   {
@@ -53,15 +53,15 @@ const steps: Step[] = [
     icon: Calculator,
     num: "02",
     title: "Share your academics",
-    body: "Your GPA or percentage is converted to a familiar 4.0 scale, and you tell us your IELTS level (not taking, 6+, 7+ or 8+). No score yet? You're never blocked — matches just get sharper as you add it.",
-    pills: ["GPA → 4.0 scale", "IELTS 6+ / 7+ / 8+", "FSc / Inter marks"],
+    body: "Your GPA or percentage is converted to a familiar 4.0 scale, and you tell us your IELTS level (not taking, 6+, 7+ or 8+). No score yet? You're never blocked â€” matches just get sharper as you add it.",
+    pills: ["GPA â†’ 4.0 scale", "IELTS 6+ / 7+ / 8+", "FSc / Inter marks"],
   },
   {
     id: "step-3",
     icon: SlidersHorizontal,
     num: "03",
     title: "Set your preferences",
-    body: "Your funding wish and nice-to-haves (work allowed, insurance, rolling admission…) are noted so your advisor can help. These preferences are stored only — they never remove results from your list.",
+    body: "Your funding wish and nice-to-haves (work allowed, insurance, rolling admissionâ€¦) are noted so your advisor can help. These preferences are stored only â€” they never remove results from your list.",
     pills: ["Full tuition / partial / stipend", "Nice-to-haves", "Advisor context"],
   },
   {
@@ -71,7 +71,7 @@ const steps: Step[] = [
     title: "Match by clear rules",
     body: "Before anything is ranked, every scholarship passes a fixed eligibility gate: it must be active, match your degree level and fields, and fit inside your IELTS + academic tiers. General / any-field opportunities always qualify for the fields you choose.",
     funnel: [
-      { text: "IELTS tier ≤ your cap · academic tier met", ok: true },
+      { text: "IELTS tier â‰¤ your cap Â· academic tier met", ok: true },
       { text: "Host country matches your targets", ok: true },
       { text: "Different degree level", ok: false },
     ],
@@ -81,11 +81,11 @@ const steps: Step[] = [
     icon: ListChecks,
     num: "05",
     title: "See your ranked shortlist",
-    body: "Eligible opportunities are ranked by Pakistani selection ratio, then sooner deadlines, then funding value — each with an honest chance label (Good, Moderate or Competitive).",
+    body: "Eligible opportunities are ranked by Pakistani selection ratio, then sooner deadlines, then funding value â€” each with an honest chance label (Good, Moderate or Competitive).",
     ranks: [
-      { label: "Good · 14% selection ratio", cls: "good" },
-      { label: "Moderate · 7% selection ratio", cls: "moderate" },
-      { label: "Competitive · 2.4% selection ratio", cls: "competitive" },
+      { label: "Good Â· 14% selection ratio", cls: "good" },
+      { label: "Moderate Â· 7% selection ratio", cls: "moderate" },
+      { label: "Competitive Â· 2.4% selection ratio", cls: "competitive" },
     ],
   },
   {
@@ -104,7 +104,7 @@ const rules: Rule[] = [
     title: "IELTS tiers",
     body: [
       "Every scholarship has an IELTS tier: 0 = no IELTS, 1 = 6+, 2 = 7+, 3 = 8+.",
-      "Your IELTS choice is a cap — for example 7+ can match tiers 0, 1 and 2, but never an 8+ requirement. Not taking IELTS shows only the no-IELTS tier.",
+      "Your IELTS choice is a cap â€” for example 7+ can match tiers 0, 1 and 2, but never an 8+ requirement. Not taking IELTS shows only the no-IELTS tier.",
     ],
   },
   {
@@ -112,20 +112,20 @@ const rules: Rule[] = [
     title: "Academic tier gate",
     body: [
       "Your GPA sets a competitiveness cap on top of IELTS. Higher scores unlock harder tiers. Thresholds differ by level: Undergraduate 3.0 / 3.5, Master's 3.2 / 3.6, PhD 3.4 / 3.7.",
-      "Missing a score never blocks matches — you just lose the sharper cap.",
+      "Missing a score never blocks matches â€” you just lose the sharper cap.",
     ],
   },
   {
     icon: Sparkles,
     title: "What 'chance' means",
     body: [
-      "Chances come from Pakistani applicants vs. selected: Good ≥ 10%, Moderate 4–10%, Competitive < 4%. They are estimates from the data — never a promise of admission or funding.",
+      "Chances come from Pakistani applicants vs. selected: Good â‰¥ 10%, Moderate 4â€“10%, Competitive < 4%. They are estimates from the data â€” never a promise of admission or funding.",
     ],
   },
 ];
 
 const gates = [
-  "IELTS tier ≤ your cap",
+  "IELTS tier â‰¤ your cap",
   "Degree level matches",
   "Host country matches",
   "Field matches (any-field included)",

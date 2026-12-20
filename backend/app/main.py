@@ -37,7 +37,7 @@ from app.routers.visa import router as visa_router
 validate_production_config()
 
 app = FastAPI(
-    title="Scholario API",
+    title="Scholarrio API",
     description="Scholarship discovery and application workspace API.",
     version="0.1.0",
 )
@@ -107,13 +107,13 @@ async def http_error_handler(request: Request, exc: HTTPException) -> JSONRespon
 
 @app.get("/health", tags=["health"])
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "scholario-api"}
+    return {"status": "ok", "service": "scholarrio-api"}
 
 
 @app.get("/ready", tags=["health"])
 def ready(db: Session = Depends(get_db)) -> dict[str, str]:
     db.execute(text("SELECT 1"))
-    return {"status": "ready", "service": "scholario-api"}
+    return {"status": "ready", "service": "scholarrio-api"}
 
 
 @app.get("/api/health", include_in_schema=False)

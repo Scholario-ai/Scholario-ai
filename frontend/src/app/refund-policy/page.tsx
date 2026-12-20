@@ -1,8 +1,8 @@
 import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
-  title: "Refund policy | Scholario",
-  description: "How refunds work for Scholario Pro subscriptions.",
+  title: "Refund policy | Scholarrio",
+  description: "How refunds work for Scholarrio Pro subscriptions.",
 };
 
 export default function RefundPolicyPage() {
@@ -53,7 +53,7 @@ export default function RefundPolicyPage() {
       <section>
         <h2>5. How to request a refund</h2>
         <p>
-          Email <a href="mailto:support@scholario.ai">support@scholario.ai</a> with the email on your
+          Email <a href="mailto:support@scholarrio.com">support@scholarrio.com</a> with the email on your
           account, the approximate payment date, and the last four digits of the card. Do not send
           full card numbers. We aim to respond within 5 business days.
         </p>

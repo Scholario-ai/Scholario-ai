@@ -1,11 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ApiError, apiFetch, setSessionUser, type SessionUser } from "@/lib/api";
+import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND_NAME } from "@/components/brand/brand";
 
 export default function ConsultantLoginPage() {
   const router = useRouter();
@@ -41,17 +42,10 @@ export default function ConsultantLoginPage() {
 
   return (
     <main className="admin-login">
-      <Link href="/" className="admin-login-brand">
-        <Image
-          className="brand-logo brand-logo-full"
-          src="/images/logo/Nlogo.png"
-          alt="Scholario"
-          width={810}
-          height={308}
-          priority
-        />
+      <div className="admin-login-brand">
+        <BrandLogo href="/" size="md" tone="plate" priority ariaLabel={`${BRAND_NAME} home`} />
         <span className="admin-login-role">CONSULTANT</span>
-      </Link>
+      </div>
       <section>
         <p className="admin-eyebrow">CONSULTANT WORKSPACE</p>
         <h1>Consultant sign in</h1>

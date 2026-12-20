@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND_NAME, SUPPORT_EMAIL } from "@/components/brand/brand";
 
 const columns = [
   {
@@ -36,17 +37,9 @@ export default function PublicFooter() {
     <footer className="lp-footer">
       <div className="lp-footer-top">
         <div className="lp-footer-brand">
-          <Link className="brand" href="/" aria-label="Scholario home">
-            <Image
-              className="brand-logo brand-logo-full"
-              src="/images/logo/Nlogo.png"
-              alt="Scholario"
-              width={810}
-              height={308}
-            />
-          </Link>
+          <BrandLogo href="/" size="lg" className="brand" ariaLabel="Scholarrio home" />
           <p>Thoughtful tools for your next chapter. Built for students, with care.</p>
-          <a className="lp-footer-mail" href="mailto:support@scholario.ai">support@scholario.ai</a>
+          <a className="lp-footer-mail" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
         </div>
         <div className="lp-footer-cols">
           {columns.map((column) => (
@@ -63,13 +56,13 @@ export default function PublicFooter() {
       </div>
       <div className="lp-footer-note">
         <p>
-          Scholario is an independent scholarship discovery tool. It is not affiliated with any
+          {BRAND_NAME} is an independent scholarship discovery tool. It is not affiliated with any
           university, government, or funding body. Selection ratios and chances are estimates, not
           guarantees of admission or funding. Always verify details on the official provider page.
         </p>
       </div>
       <div className="lp-footer-bottom">
-        <span>© {new Date().getFullYear()} Scholario. All rights reserved.</span>
+        <span>Ac {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</span>
         <span>Made for students, starting from Pakistan and beyond.</span>
       </div>
     </footer>

@@ -47,7 +47,7 @@ export default function LandingHero({
         </>
       ),
       supporting:
-        "Tell Scholario about yourself and get scholarship recommendations based on your profile, eligibility, goals, and preferences.",
+        "Tell Scholarrio about yourself and get scholarship recommendations based on your profile, eligibility, goals, and preferences.",
       badgeTitle: `${format(scholarships)}+`,
       badgeLabel: "scholarships indexed",
       badgeNote: "Eligibility checked before ranking",

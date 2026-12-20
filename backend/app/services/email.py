@@ -7,7 +7,7 @@ import httpx
 
 logger = logging.getLogger("scholario.email")
 
-FROM_ADDRESS = os.getenv("SMTP_FROM", "Scholario <no-reply@scholario.ai>")
+FROM_ADDRESS = os.getenv("SMTP_FROM", "Scholarrio <no-reply@scholarrio.com>")
 RESEND_ENDPOINT = "https://api.resend.com/emails"
 
 
@@ -95,41 +95,41 @@ def _send(to: str, subject: str, body: str, reply_to: str | None = None) -> bool
 
 def send_password_reset(to: str, link: str) -> bool:
     body = (
-        "We received a request to reset your Scholario password.\n\n"
+        "We received a request to reset your Scholarrio password.\n\n"
         f"Reset it here (valid for 30 minutes): {link}\n\n"
         "If you did not request this, you can ignore this email. Your password will not change.\n"
     )
-    return _send(to, "Reset your Scholario password", body)
+    return _send(to, "Reset your Scholarrio password", body)
 
 
 def send_verification(to: str, link: str) -> bool:
     body = (
-        "Welcome to Scholario.\n\n"
+        "Welcome to Scholarrio.\n\n"
         f"Confirm your email address to finish setting up your account: {link}\n\n"
         "If you did not create this account, you can ignore this email.\n"
     )
-    return _send(to, "Confirm your Scholario email", body)
+    return _send(to, "Confirm your Scholarrio email", body)
 
 
 def send_verification_otp(to: str, otp: str) -> bool:
     body = (
-        "Welcome to Scholario!\n\n"
+        "Welcome to Scholarrio!\n\n"
         "Your email verification code is:\n\n"
         f"{otp}\n\n"
         "This code expires in 10 minutes.\n"
         "Do not share this code with anyone.\n\n"
         "If you did not create this account, you can ignore this email.\n"
     )
-    return _send(to, "Verify your Scholario account", body)
+    return _send(to, "Verify your Scholarrio account", body)
 
 
 def send_contact_message(name: str, email: str, topic: str, message: str) -> bool:
-    inbox = os.getenv("CONTACT_INBOX", "support@scholario.ai")
+    inbox = os.getenv("CONTACT_INBOX", "support@scholarrio.com")
     body = (
-        "New message from the Scholario contact form.\n\n"
+        "New message from the Scholarrio contact form.\n\n"
         f"Name: {name}\n"
         f"Email: {email}\n"
         f"Topic: {topic}\n\n"
         f"{message}\n"
     )
-    return _send(inbox, f"[Contact] {topic} — {name}", body, reply_to=email)
+    return _send(inbox, f"[Contact] {topic} - {name}", body, reply_to=email)

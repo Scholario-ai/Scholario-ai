@@ -10,10 +10,10 @@ from app.models import User
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create a Scholario consultant account")
+    parser = argparse.ArgumentParser(description="Create a Scholarrio consultant account")
     parser.add_argument("--email", required=True)
     parser.add_argument("--password")
-    parser.add_argument("--name", default="Scholario Consultant")
+    parser.add_argument("--name", default="Scholarrio Consultant")
     args = parser.parse_args()
     password = args.password or getpass.getpass("Consultant password (min 8 characters): ")
     if len(password) < 8:

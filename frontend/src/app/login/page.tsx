@@ -62,20 +62,20 @@ function LoginContent() {
           <em>blind spots.</em>
         </>
       }
-      copy="Matching built on eligibility, deadlines, and fit — so every application starts from a clear position."
+      copy="Matching built on eligibility, deadlines, and fit â€” so every application starts from a clear position."
       points={[
         "Eligibility checked before ranking",
         "Requirements and deadlines in one place",
         "Free to start, no IELTS needed",
       ]}
       eyebrow="WELCOME BACK"
-      title="Sign in to Scholario"
+      title="Sign in to Scholarrio"
       subtitle="Pick up where your applications left off."
       switchLine={
         <AuthSwitchLink
           href="/register"
           direction="right"
-          label="New to Scholario?"
+          label="New to Scholarrio?"
           cta="Create an account"
         />
       }

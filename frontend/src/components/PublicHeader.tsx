@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
 import MobileTabBar from "@/components/MobileTabBar";
 
 export default function PublicHeader() {
@@ -35,16 +35,7 @@ export default function PublicHeader() {
   return (
     <>
       <header className={`topbar${hidden ? " is-hidden" : ""}`}>
-        <Link className="brand" href="/" aria-label="Scholario home">
-          <Image
-            className="brand-logo brand-logo-full"
-            src="/images/logo/Nlogo.png"
-            alt="Scholario"
-            width={810}
-            height={308}
-            priority
-          />
-        </Link>
+        <BrandLogo href="/" size="md" priority className="brand" ariaLabel="Scholarrio home" />
         <nav aria-label="Main navigation">
           <Link href="/how-it-works">How it works</Link>
           <Link href="/#scholarships">Scholarships</Link>

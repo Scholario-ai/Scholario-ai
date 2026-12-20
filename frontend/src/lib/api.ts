@@ -101,7 +101,8 @@ export function getMe(force = false): Promise<SessionUser> {
   return meCache;
 }
 
-const SESSION_EXPIRED_KEY = "scholario.session-expired";
+const SESSION_EXPIRED_KEY = "scholarrio.session-expired";
+const LEGACY_SESSION_EXPIRED_KEY = "scholario.session-expired";
 let endingSession = false;
 
 function clearClientSessionCookies(): void {
@@ -113,15 +114,28 @@ async function logoutRequest(): Promise<void> {
   try {
     await apiFetch("/api/auth/logout", { method: "POST" });
   } catch {
-    // best effort — cookies may already be gone or the API unreachable
+    // best effort â€” cookies may already be gone or the API unreachable
   }
   clearClientSessionCookies();
+}
+
+function clearSessionExpiredFlags(): void {
+  if (typeof window === "undefined") return;
+  sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+  sessionStorage.removeItem(LEGACY_SESSION_EXPIRED_KEY);
+}
+
+function hasSessionExpiredFlag(): boolean {
+  if (typeof window === "undefined") return false;
+  return Boolean(
+    sessionStorage.getItem(SESSION_EXPIRED_KEY) || sessionStorage.getItem(LEGACY_SESSION_EXPIRED_KEY),
+  );
 }
 
 export async function signOut(loginPath = "/login"): Promise<void> {
   if (typeof window === "undefined") return;
   resetSessionCache();
-  sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+  clearSessionExpiredFlags();
   await logoutRequest();
   window.location.assign(loginPath);
 }
@@ -145,7 +159,7 @@ async function endSession(): Promise<void> {
       : login;
   // Only redirect once per session-expiry: if cookies could not be cleared the
   // middleware would bounce us straight back and we would loop forever.
-  if (path !== login && !sessionStorage.getItem(SESSION_EXPIRED_KEY)) {
+  if (path !== login && !hasSessionExpiredFlag()) {
     sessionStorage.setItem(SESSION_EXPIRED_KEY, "1");
     window.location.assign(target);
   }
@@ -193,7 +207,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, retry = 
     const message = typeof body.detail === "string" ? body.detail : "The request could not be completed.";
     throw new ApiError(message, response.status, body.code);
   }
-  if (typeof window !== "undefined") sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+  if (typeof window !== "undefined") clearSessionExpiredFlags();
   return body as T;
 }
 
@@ -234,6 +248,6 @@ async function ensureCsrfTokenForce(): Promise<void> {
   try {
     await fetch(`${API_URL}/api/auth/csrf`, { credentials: "include", cache: "no-store" });
   } catch {
-    // ignore — retry will surface the error if it persists
+    // ignore â€” retry will surface the error if it persists
   }
 }

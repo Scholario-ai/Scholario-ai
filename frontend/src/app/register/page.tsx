@@ -62,7 +62,7 @@ export default function RegisterPage() {
         "Free to start, no IELTS needed",
       ]}
       eyebrow="CREATE ACCOUNT"
-      title="Create your Scholario account"
+      title="Create your Scholarrio account"
       subtitle="A few details, then we'll shape your shortlist."
       switchLine={
         <AuthSwitchLink

@@ -1,8 +1,8 @@
 import LegalPage from "@/components/LegalPage";
 
 export const metadata = {
-  title: "Privacy policy | Scholario",
-  description: "How Scholario collects, uses, and protects your information.",
+  title: "Privacy policy | Scholarrio",
+  description: "How Scholarrio collects, uses, and protects your information.",
 };
 
 export default function PrivacyPage() {
@@ -10,14 +10,14 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy policy"
       updated="8 November 2026"
-      intro="This policy explains what Scholario collects, why we collect it, and the choices you have. We keep data collection to what is needed to match you with scholarships and run your workspace."
+      intro="This policy explains what Scholarrio collects, why we collect it, and the choices you have. We keep data collection to what is needed to match you with scholarships and run your workspace."
     >
       <section>
         <h2>1. Who we are</h2>
         <p>
-          Scholario is an independent scholarship discovery and application workspace. It is not
+          Scholarrio is an independent scholarship discovery and application workspace. It is not
           affiliated with any university, government, or funding body. References to &quot;we&quot;,
-          &quot;us&quot;, and &quot;Scholario&quot; mean the operator of this service.
+          &quot;us&quot;, and &quot;Scholarrio&quot; mean the operator of this service.
         </p>
       </section>
 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
       <section>
         <h2>5. Sharing with service providers</h2>
         <p>
-          We share the minimum necessary data with providers that help us run Scholario, such as
+          We share the minimum necessary data with providers that help us run Scholarrio, such as
           hosting, email delivery, and payment processing (Stripe). These providers are expected to
           protect your data and use it only for the service they provide. We may also disclose data
           when required by law or to protect the rights and safety of users.
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
       <section>
         <h2>6. Cookies and sessions</h2>
         <p>
-          Scholario uses cookies that are necessary for the service to work: an access token, a
+          Scholarrio uses cookies that are necessary for the service to work: an access token, a
           refresh token, and a CSRF protection token. These cookies are HTTP-only where possible and
           are used to keep you signed in and protect form submissions. We do not use advertising
           cookies.
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
       <section>
         <h2>10. Children</h2>
         <p>
-          Scholario is intended for students who are old enough to enter into a binding agreement in
+          Scholarrio is intended for students who are old enough to enter into a binding agreement in
           their jurisdiction. If you are under the required age, please use the service with the
           involvement of a parent or guardian.
         </p>
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
       <section>
         <h2>12. Contact</h2>
         <p>
-          Questions about this policy? Email <a href="mailto:support@scholario.ai">support@scholario.ai</a>.
+          Questions about this policy? Email <a href="mailto:support@scholarrio.com">support@scholarrio.com</a>.
         </p>
       </section>
     </LegalPage>

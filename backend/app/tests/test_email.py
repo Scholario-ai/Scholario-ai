@@ -50,7 +50,7 @@ def test_smtp_failure_does_not_break_caller(monkeypatch) -> None:
 def test_send_verification_otp_uses_resend(monkeypatch) -> None:
     monkeypatch.setenv("EMAIL_PROVIDER", "resend")
     monkeypatch.setenv("RESEND_API_KEY", "re_test_key")
-    monkeypatch.setenv("SMTP_FROM", "Scholario <no-reply@example.com>")
+    monkeypatch.setenv("SMTP_FROM", "Scholarrio <no-reply@example.com>")
 
     with patch.object(email.httpx, "post") as post:
         post.return_value.status_code = 200

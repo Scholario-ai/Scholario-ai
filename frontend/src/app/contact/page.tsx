@@ -5,8 +5,8 @@ import PublicFooter from "@/components/PublicFooter";
 import PublicHeader from "@/components/PublicHeader";
 
 export const metadata = {
-  title: "Contact | Scholario",
-  description: "Get help with your Scholario account, billing, or scholarship data.",
+  title: "Contact | Scholarrio",
+  description: "Get help with your Scholarrio account, billing, or scholarship data.",
 };
 
 export default function ContactPage() {
@@ -17,7 +17,7 @@ export default function ContactPage() {
       <section className="contact-hero">
         <div className="contact-hero-copy">
           <p className="eyebrow">CONTACT</p>
-          <h1>Talk to the team behind Scholario.</h1>
+          <h1>Talk to the team behind Scholarrio.</h1>
           <p>
             Questions about your account, a payment, or a scholarship listing? Send a note and a
             real person on the team will reply.
@@ -26,7 +26,7 @@ export default function ContactPage() {
         <div className="contact-hero-note">
           <Clock3 size={17} />
           <div>
-            <strong>2–5 business days</strong>
+            <strong>2â€“5 business days</strong>
             <span>Typical reply time. Billing and data requests are handled first.</span>
           </div>
         </div>
@@ -41,8 +41,8 @@ export default function ContactPage() {
               <Mail size={17} />
             </span>
             <h3>Email us directly</h3>
-            <a className="contact-mail" href="mailto:support@scholario.ai">
-              support@scholario.ai
+            <a className="contact-mail" href="mailto:support@scholarrio.com">
+              support@scholarrio.com
             </a>
             <p>
               For account access, billing, data deletion, and anything the form cannot cover.
@@ -55,10 +55,10 @@ export default function ContactPage() {
             </span>
             <h3>What to include</h3>
             <ul>
-              <li>The email address on your Scholario account.</li>
+              <li>The email address on your Scholarrio account.</li>
               <li>What you were doing and what you expected to happen.</li>
               <li>
-                For billing: the payment date and the last four card digits — never the full
+                For billing: the payment date and the last four card digits â€” never the full
                 number.
               </li>
               <li>For a listing: the scholarship title and the provider page you checked.</li>

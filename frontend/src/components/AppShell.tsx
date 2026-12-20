@@ -1,8 +1,7 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Bell,
@@ -25,6 +24,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { apiFetch, getMe, signOut } from "@/lib/api";
+import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND_NAME } from "@/components/brand/brand";
 
 type ShellLink = {
   href: string;
@@ -188,15 +189,7 @@ export default function AppShell({
       </a>
 
       <aside className="app-sidebar">
-        <Link className="brand shell-brand" href="/dashboard">
-          <Image
-            className="brand-logo brand-logo-full"
-            src="/images/logo/Nlogo.png"
-            alt="Scholario"
-            width={810}
-            height={308}
-          />
-        </Link>
+        <BrandLogo href="/dashboard" size="md" className="shell-brand" ariaLabel={`${BRAND_NAME} dashboard`} />
 
         <div className="sidebar-scroll">
           {groups.map((group, index) => (
@@ -246,19 +239,7 @@ export default function AppShell({
 
       <div className="app-main">
         <header className="app-topbar">
-          <Link
-            className="app-mobile-brand"
-            href="/dashboard"
-            aria-label="Scholario dashboard"
-          >
-            <Image
-              src="/images/logo/Nlogo.png"
-              alt="Scholario"
-              width={810}
-              height={308}
-              priority
-            />
-          </Link>
+          <BrandLogo href="/dashboard" variant="mark" size="sm" priority className="app-mobile-brand" ariaLabel={`${BRAND_NAME} dashboard`} />
 
           <label className="global-search">
             <Search size={16} />
@@ -415,4 +396,3 @@ export default function AppShell({
     </div>
   );
 }
-

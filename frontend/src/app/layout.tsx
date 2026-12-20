@@ -1,28 +1,29 @@
 import type { Metadata, Viewport } from "next";
+import { BRAND_LOGO_FULL, BRAND_LOGO_MARK, BRAND_NAME, SITE_URL } from "@/components/brand/brand";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://scholario.ai"),
-  title: "Scholario | Find scholarships you can actually get",
+  metadataBase: new URL(SITE_URL),
+  title: `${BRAND_NAME} | Find scholarships you can actually get`,
   description:
-    "Tell Scholario about yourself and get scholarship recommendations based on your profile, eligibility, goals, and preferences.",
+    `Tell ${BRAND_NAME} about yourself and get scholarship recommendations based on your profile, eligibility, goals, and preferences.`,
   icons: {
-    icon: "/images/logo/logo.png",
-    apple: "/images/logo/logo.png",
+    icon: BRAND_LOGO_MARK.src,
+    apple: BRAND_LOGO_MARK.src,
   },
   openGraph: {
-    title: "Scholario | Find scholarships you can actually get",
+    title: `${BRAND_NAME} | Find scholarships you can actually get`,
     description:
       "Profile-first scholarship matching with clear eligibility rules, visible deadlines, and an honest shortlist.",
     type: "website",
-    images: [{ url: "/images/logo/Nlogo.png", width: 810, height: 308, alt: "Scholario" }],
+    images: [{ url: BRAND_LOGO_FULL.src, width: BRAND_LOGO_FULL.width, height: BRAND_LOGO_FULL.height, alt: BRAND_NAME }],
   },
   twitter: {
     card: "summary",
-    title: "Scholario | Find scholarships you can actually get",
+    title: `${BRAND_NAME} | Find scholarships you can actually get`,
     description:
       "Profile-first scholarship matching with clear eligibility rules, visible deadlines, and an honest shortlist.",
-    images: ["/images/logo/Nlogo.png"],
+    images: [BRAND_LOGO_FULL.src],
   },
 };
 

@@ -4,6 +4,7 @@ import { FormEvent, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { ApiError, apiFetch } from "@/lib/api";
+import { SUPPORT_EMAIL } from "@/components/brand/brand";
 
 const TOPICS = [
   "Account or sign-in",
@@ -14,7 +15,6 @@ const TOPICS = [
   "Something else",
 ];
 
-const SUPPORT_EMAIL = "support@scholario.ai";
 const MAX_MESSAGE = 2000;
 
 export default function ContactForm() {
@@ -29,7 +29,7 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false);
 
   const mailto = useMemo(() => {
-    const subject = `[${form.topic}] Support request${form.name ? ` — ${form.name}` : ""}`;
+    const subject = `[${form.topic}] Support request${form.name ? ` – ${form.name}` : ""}`;
     const body = [
       `Name: ${form.name}`,
       `Email: ${form.email}`,

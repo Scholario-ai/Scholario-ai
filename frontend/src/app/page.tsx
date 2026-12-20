@@ -188,7 +188,7 @@ const workspace = [
 
 const faqs = [
   {
-    q: "How does Scholario match me?",
+    q: "How does Scholarrio match me?",
     a: "Matching first applies hard eligibility rules: degree level, field, host country, IELTS, and academic tiers. Only opportunities that pass those rules are ranked, and every result comes with a clear reason.",
   },
   {
@@ -196,8 +196,8 @@ const faqs = [
     a: "The catalogue is built from a curated scholarship dataset with university and provider details. We show the source information available on each listing, but you should always confirm the final requirements and deadline on the official provider page.",
   },
   {
-    q: "Can I apply through Scholario?",
-    a: "No. Scholario helps you discover, compare, and prepare. Applications are submitted through the scholarship provider's official link, which we surface on every opportunity.",
+    q: "Can I apply through Scholarrio?",
+    a: "No. Scholarrio helps you discover, compare, and prepare. Applications are submitted through the scholarship provider's official link, which we surface on every opportunity.",
   },
   {
     q: "Do you guarantee that I will win a scholarship?",
@@ -216,11 +216,11 @@ const faqs = [
     a: "We refresh the catalogue regularly, but scholarship pages can change without notice. Always check the official provider page for the latest deadline, requirements, and application link.",
   },
   {
-    q: "Is Scholario free to use?",
+    q: "Is Scholarrio free to use?",
     a: "Yes. You can create an account, build your profile, and browse matched opportunities for free. Pro is an optional upgrade for unlimited matches, saved documents, and expanded AI limits.",
   },
   {
-    q: "Can I use Scholario without IELTS?",
+    q: "Can I use Scholarrio without IELTS?",
     a: "Yes. Choose the no-IELTS option and you will only see opportunities that do not require an IELTS band. You can update this later as your plans change.",
   },
 ];
@@ -296,7 +296,7 @@ export default async function HomePage() {
         countryLabel={countryLabel}
       />
 
-      <section className="lp-proof" aria-label="Scholario catalogue at a glance">
+      <section className="lp-proof" aria-label="Scholarrio catalogue at a glance">
         <div><strong>{number(stats.scholarships)}+</strong><span>scholarships indexed</span></div>
         <div><strong>{number(stats.universities)}</strong><span>universities</span></div>
         <div><strong>{countryLabel}</strong><span>host countries</span></div>
@@ -308,7 +308,7 @@ export default async function HomePage() {
           <SectionHead
             eyebrow="THE REAL PROBLEM"
             title="Applying abroad shouldn't feel like guesswork."
-            description="The information exists, but it is scattered, outdated, and hard to compare. Scholario brings eligibility, chances, deadlines, and preparation into one calm workspace."
+            description="The information exists, but it is scattered, outdated, and hard to compare. Scholarrio brings eligibility, chances, deadlines, and preparation into one calm workspace."
           />
           <div className="lp-three-grid">
             {problems.map((problem) => (
@@ -371,7 +371,7 @@ export default async function HomePage() {
           <SectionHead
             eyebrow="FROM THE CATALOGUE"
             title="Real opportunities, not vague promises."
-            description="Three examples from the Scholario catalogue. Selection ratios are shown as estimates, never guarantees."
+            description="Three examples from the Scholarrio catalogue. Selection ratios are shown as estimates, never guarantees."
           />
           {featured.items.length > 0 ? (
             <div className="lp-three-grid">
@@ -386,7 +386,7 @@ export default async function HomePage() {
                     <div className="lp-featured-top">
                       <span className="lp-featured-country">{item.host_country}</span>
                       <span className="lp-match-chip">
-                        <strong>{ratio != null ? `${ratio.toFixed(1)}%` : "—"}</strong>
+                        <strong>{ratio != null ? `${ratio.toFixed(1)}%` : "â€”"}</strong>
                         <span>{ratio != null ? "est. selection ratio" : "check details"}</span>
                       </span>
                     </div>
@@ -425,7 +425,7 @@ export default async function HomePage() {
           <SectionHead
             eyebrow="ONE WORKSPACE"
             title="Everything after the shortlist."
-            description="Finding an opportunity is step one. Scholario also helps you understand it, prepare for it, and finish strong."
+            description="Finding an opportunity is step one. Scholarrio also helps you understand it, prepare for it, and finish strong."
           />
           <div className="lp-three-grid">
             {workspace.map((item) => (
@@ -445,7 +445,7 @@ export default async function HomePage() {
             <p className="eyebrow">SECURITY &amp; PRIVACY</p>
             <h2>Built to protect your plans, not exploit them.</h2>
             <p>
-              Scholario stores the minimum profile data needed to match you with opportunities. Your
+              Scholarrio stores the minimum profile data needed to match you with opportunities. Your
               account is protected by hashed passwords, short-lived sessions, and revocable refresh
               tokens.
             </p>
@@ -508,7 +508,7 @@ export default async function HomePage() {
           <SectionHead
             eyebrow="QUESTIONS, ANSWERED"
             title="What students ask us first."
-            description="Clear answers about matching, data, eligibility, and what Scholario can and cannot do."
+            description="Clear answers about matching, data, eligibility, and what Scholarrio can and cannot do."
           />
           <div className="lp-faq-list">
             {faqs.map((item) => (

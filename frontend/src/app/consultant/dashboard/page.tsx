@@ -46,7 +46,7 @@ function ConsultantStat({
         </span>
         <ArrowRight size={14} />
       </span>
-      <strong>{loading || value === null || value === undefined ? "–" : value.toLocaleString()}</strong>
+      <strong>{loading || value === null || value === undefined ? "â€“" : value.toLocaleString()}</strong>
       <span className="consultant-stat-label">{label}</span>
       <small>{detail}</small>
     </Link>
@@ -146,7 +146,7 @@ export default function ConsultantDashboardPage() {
             style={{ "--value": loading ? "0%" : `${activeShare}%` } as CSSProperties}
           >
             <span>
-              <strong>{loading || !stats ? "–" : `${activeShare}%`}</strong>
+              <strong>{loading || !stats ? "â€“" : `${activeShare}%`}</strong>
               <small>active</small>
             </span>
           </div>
@@ -190,7 +190,7 @@ export default function ConsultantDashboardPage() {
               {warnings} open warning{warnings === 1 ? "" : "s"}
             </strong>
             <span>
-              Review the note{warnings === 1 ? "" : "s"} from Scholario before publishing more listings.
+              Review the note{warnings === 1 ? "" : "s"} from Scholarrio before publishing more listings.
             </span>
           </div>
           <Link className="consultant-alert-link" href="/consultant/warnings">
@@ -210,7 +210,7 @@ export default function ConsultantDashboardPage() {
             loading
               ? "Loading catalogue"
               : stats
-                ? `${activeScholarships} active · ${pausedScholarships} paused`
+                ? `${activeScholarships} active Â· ${pausedScholarships} paused`
                 : "Catalogue unavailable"
           }
           loading={loading}
@@ -273,7 +273,7 @@ export default function ConsultantDashboardPage() {
               {applicants.map((applicant) => {
                 const meta = [applicant.origin_country, applicant.target_level]
                   .filter(Boolean)
-                  .join(" · ");
+                  .join(" Â· ");
                 return (
                   <div className="consultant-applicant" key={applicant.id}>
                     <span className="consultant-avatar">{initials(applicant)}</span>
@@ -316,7 +316,7 @@ export default function ConsultantDashboardPage() {
               <Bookmark size={18} />
             </div>
             <div className="consultant-interest-value">
-              <strong>{loading || stats === null ? "–" : (stats.saves ?? 0).toLocaleString()}</strong>
+              <strong>{loading || stats === null ? "â€“" : (stats.saves ?? 0).toLocaleString()}</strong>
               <span>across your published listings</span>
             </div>
             <p>Students who bookmarked one of your opportunities. Applications are tracked separately.</p>

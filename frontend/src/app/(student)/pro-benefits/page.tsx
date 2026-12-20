@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -24,7 +24,7 @@ export default function ProBenefitsPage() {
         <div>
           <p className="eyebrow">YOUR PLAN</p>
           <h1>My Pro benefits.</h1>
-          <p className="page-subtitle">See what your current Scholario plan includes and where to use it.</p>
+          <p className="page-subtitle">See what your current Scholarrio plan includes and where to use it.</p>
         </div>
         <Link href="/billing" className="outline-button">Plan & billing</Link>
       </section>

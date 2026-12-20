@@ -10,10 +10,10 @@ from app.models import User
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create the initial Scholario super admin account")
+    parser = argparse.ArgumentParser(description="Create the initial Scholarrio super admin account")
     parser.add_argument("--email", required=True)
     parser.add_argument("--password")
-    parser.add_argument("--name", default="Scholario Admin")
+    parser.add_argument("--name", default="Scholarrio Admin")
     args = parser.parse_args()
     password = args.password or getpass.getpass("Admin password (min 8 characters): ")
     if len(password) < 8:

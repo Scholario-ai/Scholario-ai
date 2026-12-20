@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -23,6 +22,8 @@ import {
   X,
 } from "lucide-react";
 import { getMe, isAuthError, signOut } from "@/lib/api";
+import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND_NAME } from "@/components/brand/brand";
 
 const adminLinks = [
   { href: "/admin/dashboard", label: "Overview", icon: LayoutDashboard },
@@ -113,16 +114,10 @@ export default function AdminLayout({
   return (
     <div className="admin-shell">
       <aside className={`admin-sidebar ${mobileOpen ? "is-open" : ""}`}>
-        <Link href="/admin/dashboard" className="admin-brand">
-          <Image
-            className="brand-logo brand-logo-full"
-            src="/images/logo/Nlogo.png"
-            alt="Scholario"
-            width={810}
-            height={308}
-          />
+        <div className="admin-brand-row">
+          <BrandLogo href="/admin/dashboard" size="sm" tone="plate" className="admin-brand-logo" ariaLabel={`${BRAND_NAME} admin`} />
           <small>ADMIN</small>
-        </Link>
+        </div>
         <p className="admin-nav-label">OPERATIONS</p>
         <nav>
           {adminLinks.map(({ href, label, icon: Icon }) => (

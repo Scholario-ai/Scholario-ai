@@ -19,7 +19,7 @@ function VerifyEmailContent() {
           One final <em>step.</em>
         </>
       }
-      copy="Verify your email address to activate your Scholario account."
+      copy="Verify your email address to activate your Scholarrio account."
       points={[
         "6-digit code from your email",
         "Code expires in 10 minutes",

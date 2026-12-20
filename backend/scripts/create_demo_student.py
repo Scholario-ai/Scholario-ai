@@ -9,11 +9,11 @@ from app.models import User
 
 DEMO_EMAIL = "student@scholario.com"
 DEMO_PASSWORD = "demo-password-123"
-DEMO_NAME = "Scholario Demo Student"
+DEMO_NAME = "Scholarrio Demo Student"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Create or refresh the public Scholario student demo account")
+    parser = argparse.ArgumentParser(description="Create or refresh the public Scholarrio student demo account")
     parser.add_argument("--email", default=DEMO_EMAIL)
     parser.add_argument("--password", default=DEMO_PASSWORD)
     parser.add_argument("--name", default=DEMO_NAME)

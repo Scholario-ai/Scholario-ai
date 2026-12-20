@@ -2,10 +2,11 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Check } from "lucide-react";
+import BrandLogo from "@/components/brand/BrandLogo";
+import { BRAND_NAME } from "@/components/brand/brand";
 
 type Direction = "left" | "right";
 
@@ -69,16 +70,7 @@ export default function AuthGate({
         <main className={`authgate-page${leaving ? ` is-leaving-${leaving}` : ""}`}>
           <aside className="authgate-brand">
             <div className="authgate-brand-top">
-              <Link className="authgate-logo" href="/" aria-label="Scholario home">
-                <Image
-                  className="authgate-logo-img"
-                  src="/images/logo/Nlogo.png"
-                  alt="Scholario"
-                  width={810}
-                  height={308}
-                  priority
-                />
-              </Link>
+              <BrandLogo href="/" size="md" tone="invert" priority className="authgate-logo" ariaLabel={`${BRAND_NAME} home`} />
               <Link className="authgate-home" href="/">
                 <ArrowLeft size={14} /> Back to home
               </Link>
@@ -98,7 +90,7 @@ export default function AuthGate({
             </div>
 
             <div className="authgate-brand-foot">
-              <span>© 2026 Scholario</span>
+              <span>Ac 2026 {BRAND_NAME}</span>
               <span className="authgate-brand-links">
                 <Link href="/privacy">Privacy</Link>
                 <Link href="/terms">Terms</Link>
@@ -112,20 +104,7 @@ export default function AuthGate({
             }`}
           >
             <div className="authgate-mobile-head">
-              <Link
-                className="authgate-mobile-logo"
-                href="/"
-                aria-label="Scholario home"
-              >
-                <Image
-                  className="authgate-mobile-logo-img"
-                  src="/images/logo/Nlogo.png"
-                  alt="Scholario"
-                  width={810}
-                  height={308}
-                  priority
-                />
-              </Link>
+              <BrandLogo href="/" size="sm" priority className="authgate-mobile-logo" ariaLabel={`${BRAND_NAME} home`} />
               <Link className="authgate-mobile-home" href="/">
                 <ArrowLeft size={14} /> Back home
               </Link>
